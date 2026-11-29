@@ -45,7 +45,10 @@ jobs:
         name: npm registry,
         url: https://www.npmjs.com/package/@frontendnetwork/veganify,
       }
-    permissions: { contents: read, id-token: write } # id-token for npm provenance
+    permissions:
+      contents: read
+      id-token: write # npm provenance via OIDC
+      packages: write # publish to the linked GitHub Package; grant Actions Write if inheritance is disabled
     steps:
       - uses: actions/checkout@v7 # the Release PR merge commit: package.json already at the new version
 
@@ -76,10 +79,13 @@ jobs:
       - run: npm publish --access public --provenance --ignore-scripts
 
       - name: Publish the packed tarball to GitHub Packages
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          # The package is linked to this repository; keep its registry token host-scoped.
+          printf '%s\n' '//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}' >> "$NPM_CONFIG_USERCONFIG"
           npm publish "$RUNNER_TEMP/frontendnetwork-veganify-${{ needs.release-please.outputs.version }}.tgz" \
             --access public --ignore-scripts --registry https://npm.pkg.github.com
-        env: { NODE_AUTH_TOKEN: "${{ secrets.GH_KEY }}" }
 
       - name: Verify install outside the workspace
         working-directory: ${{ runner.temp }}
