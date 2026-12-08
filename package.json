@@ -64,7 +64,7 @@
     "publint": "^0.3.25",
     "tsdown": "^0.23.7",
     "typescript": "^7.0.2",
-    "ultracite": "8.3.1"
+    "ultracite": "8.3.2"
   },
   "dependencies": {
     "zod": "^4.6.7"
