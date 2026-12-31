@@ -69,7 +69,7 @@ export class Veganify {
   private readonly petaCache: Cache<PetaCrueltyFreeResponse>;
   private static instance?: Veganify;
 
-  /** @param config Applied in full on every call. */
+  /** @param config - Applied in full on every call. */
   constructor(config: VeganifyConfig = {}) {
     this.configuredFetch = config.fetch;
 
